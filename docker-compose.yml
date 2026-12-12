@@ -1,0 +1,13 @@
+services:
+  api:
+    build: .
+    image: agentic-rag:latest
+    ports: ["8000:8000"]
+    environment:
+      # Leave empty to run on the offline mock. Set it to use Gemini.
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped

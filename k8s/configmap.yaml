@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: agentic-rag-config
+  namespace: agentic-rag
+data:
+  LLM_MODEL: "gemini-3.8-flash"
+  MAX_AGENT_STEPS: "5"
+  GROUNDING_THRESHOLD: "0.4"
